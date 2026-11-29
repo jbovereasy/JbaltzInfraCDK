@@ -23,7 +23,7 @@ describe('PipelineStack', () => {
             Condition: {
               StringEquals: {
                 'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-                'token.actions.githubusercontent.com:sub': 'repo:jbovereasy/JbaltzInfraCDK:ref:refs/heads/main',
+                'token.actions.githubusercontent.com:sub': 'repo:jbovereasy@24285539/JbaltzInfraCDK@1465984572:ref:refs/heads/main',
               },
             },
           }),

@@ -13,5 +13,6 @@ export type GitHubOidcConfig = {
     readonly audience: string;
     readonly thumbprints: string[];
     readonly repo: string;
+    readonly subjectPrefix: string;
     readonly branch: string;
 }

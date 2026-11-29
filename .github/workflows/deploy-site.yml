@@ -18,6 +18,18 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Check settings
+        env:
+          AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+          SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+          DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
+        run: |
+          missing=0
+          [ -n "$AWS_ROLE_ARN" ]    || { echo "::error::Repository secret AWS_ROLE_ARN is not set"; missing=1; }
+          [ -n "$SITE_BUCKET" ]     || { echo "::error::Repository variable SITE_BUCKET is not set"; missing=1; }
+          [ -n "$DISTRIBUTION_ID" ] || { echo "::error::Repository variable DISTRIBUTION_ID is not set"; missing=1; }
+          exit $missing
+
       - uses: actions/checkout@v7
 
       - uses: aws-actions/configure-aws-credentials@v6

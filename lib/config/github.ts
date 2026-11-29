@@ -7,5 +7,7 @@ export const GITHUB_OIDC: GitHubOidcConfig = {
   // library and does not check this value, but the field must be valid.
   thumbprints: ['6938fd4d98bab03faadb97b34396831e3780aea1'],
   repo: 'jbovereasy/JbaltzInfraCDK',
+  // Check: GET https://api.github.com/repos/jbovereasy/JbaltzInfraCDK/actions/oidc/customization/sub
+  subjectPrefix: 'repo:jbovereasy@24285539/JbaltzInfraCDK@1465984572',
   branch: 'main',
 };

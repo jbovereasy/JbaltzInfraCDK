@@ -30,6 +30,7 @@ export class PipelineStack extends Stack {
       issuer: GITHUB_OIDC.issuer,
       audience: GITHUB_OIDC.audience,
       repo: GITHUB_OIDC.repo,
+      subjectPrefix: GITHUB_OIDC.subjectPrefix,
       branch: GITHUB_OIDC.branch,
     });
 

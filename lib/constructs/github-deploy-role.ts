@@ -11,6 +11,7 @@ export interface GitHubSiteDeployRoleProps {
   readonly issuer: string;
   readonly audience: string;
   readonly repo: string;
+  readonly subjectPrefix: string;
   readonly branch?: string;
 }
 
@@ -25,7 +26,7 @@ export class GitHubSiteDeployRole extends Construct {
     const conditions = {
       StringEquals: {
         [`${props.issuer}:aud`]: props.audience,
-        [`${props.issuer}:sub`]: `repo:${props.repo}:ref:refs/heads/${branch}`,
+        [`${props.issuer}:sub`]: `${props.subjectPrefix}:ref:refs/heads/${branch}`,
       },
     };
 
